@@ -11,7 +11,7 @@ static int calibration_max = 0;
 
 double filter_of_raw(int raw)
 {
-    return raw;
+    return abs(raw -32768);
     /*
     if(raw > min)
     {
