@@ -1,10 +1,21 @@
 #include <stdio.h>
+#include "./app/functions.c"
+//#include "variables.h"
 #include "ryb/ryb.h"
 #include <stdint.h>
 #include <unistd.h>
+
+
 //2 32 values needed, for frequency and amplitude. must translate to binary
 //merge binary values into one array and output that
-// function.c is compiled but specify functions and structs.
+
+    int matrix_test[5][5] = {
+        1, 2, 3, 7, 9,
+        5, 4, 4, 6, 9,
+        6, 5, 5, 6, 9,
+        9, 8, 7, 7, 9,
+        9, 9, 8, 8, 9
+    };
 
 struct matrix_return {
     int amp;
@@ -33,26 +44,10 @@ void dec_receive_sound(uint8_t value, ryb_trend_t trend)
     have_volume = 1;
 }
 
-
-int matrix[5][5] = {
-    {1, 2, 3, 7, 9},
-    {5, 4, 4, 6, 9},
-    {6, 5, 5, 6, 9},
-    {9, 8, 7, 7, 9},
-    9, 9, 8, 8, 9
-};
-
-
-//int bpm, vol;
-//float s, sbpm, svol;
-//int row = 4, col = 4;
-//int freq = 0, amp = 0;
-
-
-
-int main(void)
-{   
-    if (ryb_begin() != RYB_OK) {
+    
+int main()
+{  
+if (ryb_begin() != RYB_OK) {
         return 1;
     }
     unsigned loops = 0;
@@ -65,4 +60,7 @@ int main(void)
         }
         usleep(10000);
     }
+
 }
+
+
